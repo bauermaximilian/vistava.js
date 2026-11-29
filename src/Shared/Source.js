@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { AbstractMemberNotImplementedError } from "../Errors/AbstractMemberNotImplementedError.js";
+import { InvalidOperationError } from "../Errors/InvalidOperationError.js";
+import { Version } from "./Version.js";
 
 /** 
  * @template [TConfig = SourceConfiguration]
@@ -14,11 +16,19 @@ import { AbstractMemberNotImplementedError } from "../Errors/AbstractMemberNotIm
  */
 
 /**
+ * @typedef {object} SourceHostAppInfo
+ * @property {string} hostAppName
+ * @property {Version} hostAppVersion
+ * @property {object} hostAppProperties
+ */
+
+/**
  * Provides the base class from which all content sources for the application are derived from.
  * Also see {@link SourceSegmented} for a derived abstract class with functionality for pagination.
  * @abstract Must override the {@link createCollectionRetriever} method. May override the 
  * {@link name} property getter.
- * @template {SourceConfiguration} TConfig
+ * @template {SourceConfiguration} TConfig The type of configuration used for this {@link Source}.
+ * @template {{}} TValue The type of value provided by this {@link Source}.
  */
 export class Source {
    /** 
@@ -28,6 +38,8 @@ export class Source {
 
    /** @type {TConfig?} */
    #configuration = null;
+   /** @type {SourceHostAppInfo} */
+   #hostAppInfo;
 
    /** 
     * Gets the name of the current instance.
@@ -49,11 +61,27 @@ export class Source {
    get configuration() { return this.#configuration; }
 
    /**
+    * Gets the information about the source host application (including its name and version)
+    * that instantiated this {@link Source} instance.
+    * @protected
+    */
+   get hostAppInfo() { return this.#hostAppInfo; }
+
+   /**
     * @param {TConfig} configuration Defines the configuration object for the source, which will be 
     * made accessible over the {@link configuration} getter (if the value is not undefined, not null 
     * and of type "object").
+    * @param {SourceHostAppInfo} hostAppInfo An object provided by the source host, which can be 
+    * used by the source to identify the application and its version that created this 
+    * {@link Source} instance.
     */
-   constructor(configuration) {
+   constructor(configuration, hostAppInfo) {
+      if (hostAppInfo == null || typeof (hostAppInfo) !== "object") {
+         throw new InvalidOperationError("This source is incompatible with the current application " +
+            "or its version - please update the application and try again.");
+      }
+      this.#hostAppInfo = Object.freeze(hostAppInfo);
+
       if (configuration != null && typeof (configuration) === "object") {
          this.#configuration = configuration;
       }
@@ -63,7 +91,7 @@ export class Source {
     * Creates a new {@link CollectionRetriever} instance for a specific {@link query}.
     * Must be overridden.
     * @param {string} query 
-    * @returns {CollectionRetriever<object>}
+    * @returns {CollectionRetriever<TValue>}
     * @abstract
     */
    createCollectionRetriever(query) {
