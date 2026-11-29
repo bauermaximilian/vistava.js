@@ -1,8 +1,9 @@
 [
-   "./Shared/RateLimiter.test.js",
-   "./Shared/CachedCollection.test.js.skip",
-   "./Components/TileGrid/Shared/TileGridLayout.test.js.skip",
-   "./Shared/ServiceContainer.test.js.skip",
-   "./Shared/EnumType.test.js.skip",
-   "./Shared/ObservableCollectionTranslator.test.js.skip"
+   "./Shared/CachedCollection.test.js",
+   "./Shared/CachedCollection.Filtered.test.js",
+   "./Shared/Version.test.js",
+   "./Components/TileGrid/Shared/TileGridLayout.test.js",
+   "./Shared/EnumType.test.js",
+   "./Shared/ServiceContainer.test.js",
+   "./Shared/RateLimiter.test.js"
 ]
