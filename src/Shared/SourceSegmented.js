@@ -103,15 +103,19 @@ export class SourceSegmented extends Source {
 
 /**
  * @abstract Must implement the {@link getPageTilesAsync} method and the {@link pageLength} getter.
- * May override {@link filter} and {@link getPrefixTilesAsync}.
+ * May override {@link getPrefixTilesAsync} and the {@link filter} getter.
  * @template {object} TValue
  */
 export class SourceSegmentedContentRetriever {
    get query() { return this.#query; }
    /** @abstract @type {number} */
    get pageLength() { throw new AbstractMemberNotImplementedError("pageLength"); }
-   /** @virtual @type {import("./CachedCollection.js").CollectionFilterPredicate<TValue>?} */
-   get filter() { return null; }
+   /** 
+    * Gets the filter which is applied to the data returned by {@link getPageTilesAsync}.
+    * The default filter removes all elements that are null. Can be overridden.
+    * @virtual @type {import("./CachedCollection.js").CollectionFilterPredicate<TValue>?} 
+    */
+   get filter() { return v => v !== null; }
 
    /** @type {string} */
    #query;

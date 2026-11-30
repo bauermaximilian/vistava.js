@@ -106,6 +106,26 @@ export class CachedCollectionFilteredTests {
       Assert.true(filteredCollection.isCachedCompletely);
    }
 
+   async getRangeAsync_filterNull_itemsMatch() {
+      let filteredCollection = new CachedCollection(
+         this.#createBaseCollectionWithNullValues(this.#length)
+            .toCollectionRetriever(), this.#updateChunkSize).withFilter(v => v !== null);     
+      let expectedRange = [];
+      for (let i = 0; i < this.#length; i++) {
+         if (i % 2 === 0) {
+            expectedRange.push(i);
+         }
+      }
+
+      let actualRange = await filteredCollection.getRangeAsync(0, this.#length + 1);
+      
+      Assert.equals(expectedRange.length, actualRange.length);
+      for (let i = 0; i < expectedRange.length; i++) {
+         Assert.equals(expectedRange[i], actualRange[i]);
+      }
+      Assert.true(filteredCollection.isCachedCompletely);
+   }
+
    async getAsync_filterOddNumbers_itemsMatch() {
       let filteredCollection = new CachedCollection(
          this.#createBaseCollection(this.#length)
@@ -170,6 +190,36 @@ export class CachedCollectionFilteredTests {
             let value = offset + i;
             if (value < length) {
                items.push(value);
+            } else {
+               break;
+            }
+         }
+         return Promise.resolve(items);
+      })
+   }
+
+   /**
+    * @param {number} length 
+    * @returns {CachedCollection<number?>}
+    */
+   #createBaseCollectionWithNullValues(length) {
+      let requestedOffsets = new Set();
+      return new CachedCollection((offset, count) => {
+         if (!requestedOffsets.has(offset)) {
+            requestedOffsets.add(offset);
+         } else {
+            throw new InvalidOperationError("The same offset was already requested before.");
+         }
+
+         let items = [];
+         for (let i = 0; i < count; i++) {
+            let value = offset + i;
+            if (value < length) {
+               if (value % 2 === 0) {
+                  items.push(value);
+               } else {
+                  items.push(null);
+               }
             } else {
                break;
             }
