@@ -12,7 +12,7 @@ import { Source } from "./Source.js";
  * @abstract Must override the {@link createContentRetriever} method.
  * @template {import("./Source.js").SourceConfiguration} TConfig The type of configuration used 
  * for this {@link SourceSegmented}.
- * @template {{}} TValue The type of value provided by this {@link Source}.
+ * @template {object} TValue The type of value provided by this {@link Source}.
  * @extends {Source<TConfig, TValue>}
  */
 export class SourceSegmented extends Source {

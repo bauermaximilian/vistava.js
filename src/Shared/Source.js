@@ -28,7 +28,7 @@ import { Version } from "./Version.js";
  * @abstract Must override the {@link createCollectionRetriever} method. May override the 
  * {@link name} property getter.
  * @template {SourceConfiguration} TConfig The type of configuration used for this {@link Source}.
- * @template {{}} TValue The type of value provided by this {@link Source}.
+ * @template {object} TValue The type of value provided by this {@link Source}.
  */
 export class Source {
    /** 
