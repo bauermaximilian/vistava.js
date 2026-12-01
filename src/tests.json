@@ -1,4 +1,5 @@
 [
+   "./Shared/SourceSegmented.test.js",
    "./Shared/CachedCollection.test.js",
    "./Shared/CachedCollection.Filtered.test.js",
    "./Shared/Version.test.js",

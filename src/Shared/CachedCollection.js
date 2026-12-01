@@ -364,7 +364,7 @@ class FilteredCachedCollection extends CachedCollection {
 
       let items = [];
       for (let i = 0; i < count; i++) {
-         let targetIndex = this.#itemMap[i];
+         let targetIndex = this.#itemMap[i + index];
          if (targetIndex === undefined) {
             break;
          }

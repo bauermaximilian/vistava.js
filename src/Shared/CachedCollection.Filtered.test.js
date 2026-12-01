@@ -78,10 +78,13 @@ export class CachedCollectionFilteredTests {
          this.#createBaseCollection(this.#length)
             .toCollectionRetriever(), this.#updateChunkSize).withFilter(v => true);
       
-      let range = await filteredCollection.getRangeAsync(0, this.#length + 1);
+      let actualRange = [];
+      for (let i = 0; i < this.#length + 1; i += 10) {
+         actualRange = [...actualRange, ...(await filteredCollection.getRangeAsync(i, 10))];         
+      }
 
       for (let i = 0; i < this.#length; i++) {
-         Assert.equals(i, range[i]);
+         Assert.equals(i, actualRange[i]);
       }
       Assert.true(filteredCollection.isCachedCompletely);
    }
@@ -97,7 +100,10 @@ export class CachedCollectionFilteredTests {
          }
       }
 
-      let actualRange = await filteredCollection.getRangeAsync(0, this.#length + 1);
+      let actualRange = [];
+      for (let i = 0; i < this.#length + 1; i += 10) {
+         actualRange = [...actualRange, ...(await filteredCollection.getRangeAsync(i, 10))];         
+      }
       
       Assert.equals(expectedRange.length, actualRange.length);
       for (let i = 0; i < expectedRange.length; i++) {
@@ -117,7 +123,10 @@ export class CachedCollectionFilteredTests {
          }
       }
 
-      let actualRange = await filteredCollection.getRangeAsync(0, this.#length + 1);
+      let actualRange = [];
+      for (let i = 0; i < this.#length + 1; i += 10) {
+         actualRange = [...actualRange, ...(await filteredCollection.getRangeAsync(i, 10))];         
+      }
       
       Assert.equals(expectedRange.length, actualRange.length);
       for (let i = 0; i < expectedRange.length; i++) {
