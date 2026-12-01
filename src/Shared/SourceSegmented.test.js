@@ -39,6 +39,19 @@ export class SourceSegmentedTests {
       Assert.equivalent(TestContentRetriever.allItemsFiltered, actualItems);
    }
 
+   async createCollectionRetriever_retrieveAllItemsIndividually_itemsMatch() {
+      let source = this.#createSource();
+      let query = "test";
+      let retriever = source.createCollectionRetriever(query);
+
+      for (let i = 0; i < TestContentRetriever.totalLength; i++) {
+         let expectedQueryTarget = TestContentRetriever.allItemsFiltered[i]?.queryTarget;
+         let actualItem = (await retriever(i, 1))[0];
+         let actualQueryTarget = actualItem?.queryTarget;
+         Assert.equals(expectedQueryTarget, actualQueryTarget);
+      }
+   }
+
    async createCollectionRetriever_retrieveItemsInSegments_itemsMatch() {
       let source = this.#createSource();
       let query = "test";
@@ -81,7 +94,7 @@ class TestContentRetriever extends SourceSegmentedContentRetriever {
 
    static get globalIndexModuloNull() { return 8; }
    static get nullItemsCount() { return Math.floor(this.totalLength / this.globalIndexModuloNull); }
-   static get totalLength() { return 123; }
+   static get totalLength() { return 456; }
    static get defaultQuery() { return "test"; }
    static get allItems() { return this.#allItems; }
    static get allItemsFiltered() { return this.#allItemsFiltered; }
@@ -99,7 +112,7 @@ class TestContentRetriever extends SourceSegmentedContentRetriever {
     * @param {number} page
     * @returns {Promise<(TileValueInitializer|null)[]>}
     */
-   getPageTilesAsync(page) {
+   async getPageTilesAsync(page) {
       /** @type {(TileValueInitializer|null)[]} */
       let tiles = [];
 
@@ -108,7 +121,7 @@ class TestContentRetriever extends SourceSegmentedContentRetriever {
          tiles.push(TestContentRetriever.#allItems[globalIndex]);
       }
 
-      return Promise.resolve(tiles);
+      return tiles;
    }
 
    /**
