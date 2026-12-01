@@ -133,7 +133,7 @@ export class SourceSegmentedContentRetriever {
     * @returns {Promise<TValue[]>}
     */
    async getPrefixTilesAsync() {
-      return Promise.resolve([]);
+      return [];
    }
 
    /**
