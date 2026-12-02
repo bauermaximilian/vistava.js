@@ -113,7 +113,7 @@ export class DialogView extends InteractivePresenterView {
          s.boxShadow = "0px 0px 10px 1px rgba(0,0,0,0.69)";
          s.borderRadius = "6px";
          s.border = "1px solid rgb(69 69 69)";
-         s.width = "80vw";
+         s.minWidth = "350px";
          s.overflow = "clip";
       });
 
