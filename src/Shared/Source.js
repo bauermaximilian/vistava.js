@@ -17,9 +17,10 @@ import { Version } from "./Version.js";
 
 /**
  * @typedef {object} SourceHostAppInfo
- * @property {string} hostAppName
- * @property {Version} hostAppVersion
- * @property {object} hostAppProperties
+ * @property {string} hostAppName The name of the application hosting the {@link Source}.
+ * @property {Version} hostAppVersion The version of the application hosting the {@link Source}.
+ * @property {string?} hostAppApiUrl The root URL of the API of the application hosting the 
+ * {@link Source}, if accessible and available.
  */
 
 /**
