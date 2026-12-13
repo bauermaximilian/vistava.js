@@ -8,7 +8,6 @@
 //    VistavaView, cu, VU 
 // } from "../bundle/vistava.js";
 
-import { GuiIconNames } from "../src/Components/GuiIcon/GuiIconModel.js";
 import { TileValue } from "../src/Components/TileGrid/Shared/TileValue.js";
 import { VistavaLayoutType } from "../src/Components/Vistava/VistavaLayoutType.js";
 import { VistavaLayoutTypes } from "../src/Components/Vistava/VistavaLayoutTypes.js";
@@ -36,7 +35,7 @@ const createCollectionRetriever = (query) => (offset, count) => {
       if (index < collectionLimit) {
          results.push(new TileValue({
             label: `${query} #${index}`,
-            iconName: GuiIconNames["folder-outline"]
+            type: "ChildCollection"
          }));
       }
    }
