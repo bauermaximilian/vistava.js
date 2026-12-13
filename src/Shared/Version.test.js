@@ -120,4 +120,45 @@ export class VersionTest {
       Assert.equals(2, v123.minor);
       Assert.equals(3, v123.patch);
    }
+
+   isEqual_validValues_comparesCorrectly() {
+      Assert.false(new Version(2, 0, 0).isEqual(new Version(0, 0, 0)));
+      Assert.false(new Version(2, 0, 0).isEqual(new Version(1, 0, 0)));
+      Assert.false(new Version(1, 1, 0).isEqual(new Version(1, 0, 0)));
+      Assert.false(new Version(1, 0, 1).isEqual(new Version(1, 0, 0)));
+      Assert.false(new Version(1, 2, 3).isEqual(new Version(1, 2, 2)));
+
+      Assert.false(new Version(2, 0, 0).isEqual(new Version(1, 2, 3)));
+      Assert.false(new Version(1, 1, 4).isEqual(new Version(1, 2, 3)));
+      Assert.false(new Version(1, 0, 4).isEqual(new Version(1, 2, 3)));
+      Assert.true(new Version(1, 2, 3).isEqual(new Version(1, 2, 3)));
+   }
+
+   isNewer_validValues_comparesCorrectly() {
+      Assert.true(new Version(0, 0, 2).isNewer(new Version(0, 0, 1)));
+      Assert.true(new Version(1, 0, 0).isNewer(new Version(0, 0, 0)));
+      Assert.true(new Version(2, 0, 0).isNewer(new Version(1, 0, 0)));
+      Assert.true(new Version(1, 1, 0).isNewer(new Version(1, 0, 0)));
+      Assert.true(new Version(1, 0, 1).isNewer(new Version(1, 0, 0)));
+      Assert.true(new Version(1, 2, 3).isNewer(new Version(1, 2, 2)));
+
+      Assert.false(new Version(1, 0, 0).isNewer(new Version(1, 2, 3)));
+      Assert.false(new Version(1, 1, 4).isNewer(new Version(1, 2, 3)));
+      Assert.false(new Version(1, 0, 4).isNewer(new Version(1, 2, 3)));
+      Assert.false(new Version(1, 2, 3).isNewer(new Version(1, 2, 3)));
+   }
+
+   isNewerOrEqual_validValues_comparesCorrectly() {
+      Assert.true(new Version(0, 0, 2).isNewerOrEqual(new Version(0, 0, 1)));
+      Assert.true(new Version(1, 0, 0).isNewerOrEqual(new Version(0, 0, 0)));
+      Assert.true(new Version(2, 0, 0).isNewerOrEqual(new Version(1, 0, 0)));
+      Assert.true(new Version(1, 1, 0).isNewerOrEqual(new Version(1, 0, 0)));
+      Assert.true(new Version(1, 0, 1).isNewerOrEqual(new Version(1, 0, 0)));
+      Assert.true(new Version(1, 2, 3).isNewerOrEqual(new Version(1, 2, 2)));
+
+      Assert.false(new Version(1, 0, 0).isNewerOrEqual(new Version(1, 2, 3)));
+      Assert.false(new Version(1, 1, 4).isNewerOrEqual(new Version(1, 2, 3)));
+      Assert.false(new Version(1, 0, 4).isNewerOrEqual(new Version(1, 2, 3)));
+      Assert.true(new Version(1, 2, 3).isNewerOrEqual(new Version(1, 2, 3)));
+   }
 }

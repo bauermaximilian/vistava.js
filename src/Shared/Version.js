@@ -31,6 +31,50 @@ export class Version {
       this.#patch = patch;
    }
 
+   /**
+    * @param {Version} otherVersion 
+    * @returns {boolean}
+    * @throws {ArgumentError}
+    */
+   isNewer(otherVersion) {
+      Assert.class(otherVersion, Version, "otherVersion");
+
+      if (this.major >= otherVersion.major) {
+         if (this.major > otherVersion.major) {
+            return true;
+         } else if (this.minor >= otherVersion.minor) {
+            if (this.minor > otherVersion.minor) {
+               return true;
+            } else if (this.patch > otherVersion.patch) {
+               return true;
+            }
+         }
+      }
+      return false;
+   }
+
+   /**
+    * @param {Version} otherVersion 
+    * @returns {boolean}
+    * @throws {ArgumentError}
+    */
+   isEqual(otherVersion) {
+      Assert.class(otherVersion, Version, "otherVersion");
+
+      return this.major === otherVersion.major &&
+         this.minor === otherVersion.minor &&
+         this.patch === otherVersion.patch;
+   }
+
+   /**
+    * @param {Version} otherVersion 
+    * @returns {boolean}
+    * @throws {ArgumentError}
+    */
+   isNewerOrEqual(otherVersion) {
+      return this.isEqual(otherVersion) || this.isNewer(otherVersion);
+   }
+
    toString(components = 3) {
       Assert.numberIntegerPositive(components, "components");
       components = Math.max(Math.min(3, components), 1);
