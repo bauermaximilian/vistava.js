@@ -4,6 +4,8 @@ A JavaScript library for multimedia viewers with customizable layout configurati
 
 It was developed to be a flexible core component for multimedia viewers with a pleasant user experience - independently of the platform (desktop, mobile or VR) or the input scheme (mouse, keyboard, touch or gamepad). It supports image and video formats commonly used in the web.
 
+[![Developed by a Human, Not by AI](assets/badge.png "Developed by a Human, Not by AI")](https://notbyai.fyi)
+
 ## Technologies
 
 vistava.js is entirely written in OOP-style modern JavaScript (ECMAScript 2024), using [ES modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) and [classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes) with [JSDoc annotations](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html) to allow for type-checking (in supported IDEs like [VSCode](https://code.visualstudio.com/)). It was built with [web components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components) using the [model-view-presenter pattern](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter). It does not use any dependencies besides [rollup.js](https://rollupjs.org/) for bundling.
@@ -20,7 +22,7 @@ As no minification or other optimisations to reduce the bundled file size are do
 
 ## License
 
-Copyright (C) 2025 Maximilian Bauer.
+Copyright (C) 2020-2026 Maximilian Bauer.
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
