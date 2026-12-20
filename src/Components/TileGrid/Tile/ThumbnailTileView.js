@@ -138,9 +138,13 @@ export class ThumbnailTileView extends TileView {
             e.src = thumbnailUrl;
             s.width = "100%";
             s.objectFit = "cover";
-            s.height = "inherit";
          }, (e, s) => {
             updateSharedStyles(s, 1);
+            if (this.presenter?.contentSize != null && !VU.isZero(this.presenter.contentSize)) {
+               s.height = `${this.presenter.contentSize.y}px`;
+            } else {
+               s.height = "";
+            }
          }, disposeThumbnailElement, true);
       } else {
          this.#insetLabel = true;
