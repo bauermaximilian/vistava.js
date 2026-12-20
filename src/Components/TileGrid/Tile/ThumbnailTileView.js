@@ -138,6 +138,7 @@ export class ThumbnailTileView extends TileView {
             e.src = thumbnailUrl;
             s.width = "100%";
             s.objectFit = "cover";
+            s.height = "inherit";
          }, (e, s) => {
             updateSharedStyles(s, 1);
          }, disposeThumbnailElement, true);
@@ -265,9 +266,14 @@ export class ThumbnailTileView extends TileView {
    #handleOnContentLoadingSucceeded = () => {
       if (this.presenter === null) { return; }
 
+      // Limit the maximum height of a tile to three times its width, which should limit
+      // excessively long tiles messing with the navigation.
+      const heightLimitFactor = 3;
+
       let bounds = this.getBoundingClientRect();
       if (bounds !== null && bounds.width > 0 && bounds.height > 0) {
-         this.presenter.contentSize = VU.new(bounds.width, bounds.height);
+         this.presenter.contentSize = VU.new(bounds.width,
+            Math.min(bounds.height, bounds.width * heightLimitFactor));
       }
    };
 
