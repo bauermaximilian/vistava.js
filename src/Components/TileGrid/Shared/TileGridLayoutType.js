@@ -68,7 +68,8 @@ export class TileGridLayoutType {
       minimumColumnCount: 2,
       tileFlow: TileFlows.vertical,
       restoreLayout: true,
-      paddingStart: 16
+      paddingStart: 16,
+      paddingEnd: 16
    });
    static #galleryTypeConfiguration = new TileGridLayoutType({
       identifier: "gallery",
