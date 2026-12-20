@@ -552,7 +552,8 @@ export class TileGridLayout extends TileGridLayoutBase {
 		let resizedLayout = new TileGridLayout(this.type, newSize);
 		if (resizedLayout.containerLength !== this.containerLength && 
 			resizedLayout.columnsWidth === this.columnsWidth &&
-			resizedLayout.type.marginWidth === this.type.marginWidth) {
+			resizedLayout.type.marginWidth === this.type.marginWidth &&
+			resizedLayout.size.x === this.size.x) {
 			this.#containerLength = resizedLayout.containerLength;
 			this.#size = newSize;
 			return this;
