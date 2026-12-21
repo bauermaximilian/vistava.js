@@ -137,14 +137,12 @@ export class ThumbnailTileView extends TileView {
             e.addEventListener("error", this.#handleOnContentLoadingFailed, { once: true });
             e.src = thumbnailUrl;
             s.width = "100%";
+            // Limit the maximum height of a tile to 69% of the screen height, which should prevent
+            // excessively long tiles messing with the navigation.
+            s.maxHeight = `${window.innerHeight * 0.69}px`;
             s.objectFit = "cover";
          }, (e, s) => {
             updateSharedStyles(s, 1);
-            if (this.presenter?.contentSize != null && !VU.isZero(this.presenter.contentSize)) {
-               s.height = `${this.presenter.contentSize.y}px`;
-            } else {
-               s.height = "";
-            }
          }, disposeThumbnailElement, true);
       } else {
          this.#insetLabel = true;
@@ -270,14 +268,9 @@ export class ThumbnailTileView extends TileView {
    #handleOnContentLoadingSucceeded = () => {
       if (this.presenter === null) { return; }
 
-      // Limit the maximum height of a tile to three times its width, which should limit
-      // excessively long tiles messing with the navigation.
-      const heightLimitFactor = 3;
-
       let bounds = this.getBoundingClientRect();
       if (bounds !== null && bounds.width > 0 && bounds.height > 0) {
-         this.presenter.contentSize = VU.new(bounds.width,
-            Math.min(bounds.height, bounds.width * heightLimitFactor));
+         this.presenter.contentSize = VU.new(bounds.width, bounds.height);
       }
    };
 
